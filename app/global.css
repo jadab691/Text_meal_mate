@@ -1,152 +1,59 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@plugin "@tailwindcss/typography";
 
-
+/* =========================
+   LIGHT THEME (DEFAULT)
+========================= */
 :root {
-  --foreground: #27282A;
-  /* Active color palette: "Red". You can find more color palettes at themeAssets/colors.json */
-  --primary-background: #faf7f8;
-  --primary-50: #fee7e9;
-  --primary-100: #fdd0d5;
-  --primary-200: #faa0aa;
-  --primary-300: #f87180;
-  --primary-400: #f54156;
-  --primary-500: #f3122c;
-  --primary-600: #c20e23;
-  --primary-700: #920b1a;
-  --primary-800: #610711;
-  --primary-900: #4b1535;
+  /* TEXT */
+  --text-100: #18181b;
+  --text-100-light: #18181b;
+  --text-200: #1d1dd1;
+  --text-300: #52525b;
+  --text-static: #ffffff;
+  --text-inverted: #c11d1d;
+  --text-inverted-v2: #d4d4d8;
+
+  /* BACKGROUND */
+  --bg-base: #fafafa;
+  --bg-100: #78a1da;
+  --bg-200: #f4f4f5;
+  --bg-300: #f4f4f5;
+  --bg-400: #fafafa;
+  --bg-white: #ffffff;
+  --bg-black: #000000;
+
+  /* BORDER */
+  --border-100: #e4e4e7;
+  --border-200-input: #d4d4d8;
+  --border-300-tiny: #f4f4f5;
 }
 
-.theme-red {
-  --primary-background: #faf7f8;
-  --primary-50: #fee7e9;
-  --primary-100: #fdd0d5;
-  --primary-200: #faa0aa;
-  --primary-300: #f87180;
-  --primary-400: #f54156;
-  --primary-500: #f3122c;
-  --primary-600: #c20e23;
-  --primary-700: #920b1a;
-  --primary-800: #610711;
-  --primary-900: #4b1535;
+/* =========================
+   DARK THEME
+========================= */
+.dark {
+  /* TEXT */
+  --text-100: #ffffff;
+  --text-100-light: #fafafa;
+  --text-200: #1c1ce9;
+  --text-300: #d4d4d8;
+  --text-static: #ffffff;
+  --text-inverted: #18181b;
+  --text-inverted-v2: #52525b;
+
+  /* BACKGROUND */
+  --bg-base: #000000;
+  --bg-100: #18181b;
+  --bg-200: #27272a;
+  --bg-300: #18181b;
+  --bg-400: #18181b;
+  --bg-white: #000000;
+  --bg-black: #ffffff;
+
+  /* BORDER */
+  --border-100: #27272a;
+  --border-200-input: #3f3f46;
+  --border-300-tiny: #27272a;
 }
-
-
-@theme inline {
-  --color-background: var(--primary-background);
-  --color-foreground: var(--foreground);
-
-  /* Text */
-  --color-primary-50: var(--primary-50);
-  --color-primary-100: var(--primary-100);
-  --color-primary-200: var(--primary-200);
-  --color-primary-300: var(--primary-300);
-  --color-primary-400: var(--primary-400);
-  --color-primary-500: var(--primary-500);
-  --color-primary-600: var(--primary-600);
-  --color-primary-700: var(--primary-700);
-  --color-primary-800: var(--primary-800);
-  --color-primary-900: var(--primary-900);
-
-  /* Background */
-  --bg-primary-50: var(--color-primary-50);
-  --bg-primary-100: var(--color-primary-100);
-  --bg-primary-200: var(--color-primary-200);
-  --bg-primary-300: var(--color-primary-300);
-  --bg-primary-400: var(--color-primary-400);
-  --bg-primary-500: var(--color-primary-500);
-  --bg-primary-600: var(--color-primary-600);
-  --bg-primary-700: var(--color-primary-700);
-  --bg-primary-800: var(--color-primary-800);
-  --bg-primary-900: var(--color-primary-900);
-
-  /* Border */
-  --border-primary-50: var(--color-primary-50);
-  --border-primary-100: var(--color-primary-100);
-  --border-primary-200: var(--color-primary-200);
-  --border-primary-300: var(--color-primary-300);
-  --border-primary-400: var(--color-primary-400);
-  --border-primary-500: var(--color-primary-500);
-  --border-primary-600: var(--color-primary-600);
-  --border-primary-700: var(--color-primary-700);
-  --border-primary-800: var(--color-primary-800);
-  --border-primary-900: var(--color-primary-900);
-
-  /* Ring */
-  --ring-primary-50: var(--color-primary-50);
-  --ring-primary-100: var(--color-primary-100);
-  --ring-primary-200: var(--color-primary-200);
-  --ring-primary-300: var(--color-primary-300);
-  --ring-primary-400: var(--color-primary-400);
-  --ring-primary-500: var(--color-primary-500);
-  --ring-primary-600: var(--color-primary-600);
-  --ring-primary-700: var(--color-primary-700);
-  --ring-primary-800: var(--color-primary-800);
-  --ring-primary-900: var(--color-primary-900);
-
-  /* Ring offset */
-  --ring-offset-primary-50: var(--color-primary-50);
-  --ring-offset-primary-100: var(--color-primary-100);
-  --ring-offset-primary-200: var(--color-primary-200);
-  --ring-offset-primary-300: var(--color-primary-300);
-  --ring-offset-primary-400: var(--color-primary-400);
-  --ring-offset-primary-500: var(--color-primary-500);
-  --ring-offset-primary-600: var(--color-primary-600);
-  --ring-offset-primary-700: var(--color-primary-700);
-  --ring-offset-primary-800: var(--color-primary-800);
-  --ring-offset-primary-900: var(--color-primary-900);
-
-  /* Placeholder */
-  --placeholder-primary-50: var(--color-primary-50);
-  --placeholder-primary-100: var(--color-primary-100);
-  --placeholder-primary-200: var(--color-primary-200);
-  --placeholder-primary-300: var(--color-primary-300);
-  --placeholder-primary-400: var(--color-primary-400);
-  --placeholder-primary-500: var(--color-primary-500);
-  --placeholder-primary-600: var(--color-primary-600);
-  --placeholder-primary-700: var(--color-primary-700);
-  --placeholder-primary-800: var(--color-primary-800);
-  --placeholder-primary-900: var(--color-primary-900);
-
-  /* Accent */
-  --accent-1: var(--color-primary-50);
-  --accent-2: var(--color-primary-100);
-  --accent-3: var(--color-primary-200);
-  --accent-4: var(--color-primary-300);
-  --accent-5: var(--color-primary-400);
-  --accent-6: var(--color-primary-500);
-  --accent-7: var(--color-primary-600);
-  --accent-8: var(--color-primary-700);
-  --accent-9: var(--color-primary-800);
-
-  /* Storke */
-  --storke-primary-50: var(--color-primary-50);
-  --storke-primary-100: var(--color-primary-100);
-  --storke-primary-200: var(--color-primary-200);
-  --storke-primary-300: var(--color-primary-300);
-  --storke-primary-400: var(--color-primary-400);
-  --storke-primary-500: var(--color-primary-500);
-  --storke-primary-600: var(--color-primary-600);
-  --storke-primary-700: var(--color-primary-700);
-  --storke-primary-800: var(--color-primary-800);
-  --storke-primary-900: var(--color-primary-900);
-
-  /* Fill */
-  --fill-primary-50: var(--color-primary-50);
-  --fill-primary-100: var(--color-primary-100);
-  --fill-primary-200: var(--color-primary-200);
-  --fill-primary-300: var(--color-primary-300);
-  --fill-primary-400: var(--color-primary-400);
-  --fill-primary-500: var(--color-primary-500);
-  --fill-primary-600: var(--color-primary-600);
-  --fill-primary-700: var(--color-primary-700);
-  --fill-primary-800: var(--color-primary-800);
-  --fill-primary-900: var(--color-primary-900);
-
-}
-
-
-
