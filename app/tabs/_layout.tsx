@@ -151,40 +151,13 @@ export default function TabLayout() {
         }}
       />
 
-      {/* Hidden Profile Screens */}
-      <Tabs.Screen
-        name="profile_info"
-        options={{
-          href: null,
-          tabBarStyle: { display: "none" },
-        }}
-      />
-
-      <Tabs.Screen
-        name="setting"
-        options={{
-          href: null,
-          tabBarStyle: { display: "none" },
-        }}
-      />
-
-      <Tabs.Screen
-        name="about"
-        options={{
-          href: null,
-          tabBarStyle: { display: "none" },
-        }}
-      />
-
-      <Tabs.Screen
-        name="password"
-        options={{
-          href: null,
-          tabBarStyle: { display: "none" },
-        }}
-      />
-
-      {/* Add other hidden screens here */}
+      {/*
+        NOTE: Do NOT put "hidden" screens (href: null) inside this Tabs navigator.
+        In this expo-router version, a focused hidden tab is automatically
+        redirected (router.replace) to the first/initial tab -> Home.
+        Non-tab screens (profile_info, setting, about, ...) live in app/profile/
+        and are pushed on the root Stack instead.
+      */}
 
     </Tabs>
   );

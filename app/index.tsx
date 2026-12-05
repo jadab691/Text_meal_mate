@@ -120,13 +120,13 @@ const Login = () => {
 
 
       <Pressable
-  onPress={toggleTheme}
-  className="mx-8 my-5 rounded-xl bg-200 py-4"
->
-  <Text className="text-center text-base font-bold text-text-100">
-    {theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
-  </Text>
-</Pressable>
+        onPress={toggleTheme}
+        className="mx-8 my-5 rounded-xl bg-200 py-4"
+      >
+        <Text className="text-center text-base font-bold text-100">
+          {theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+        </Text>
+      </Pressable>
 
 
 

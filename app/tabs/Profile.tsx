@@ -1,23 +1,23 @@
 
+import { MaterialIcons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  Image,
   Alert,
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
 } from "react-native";
-import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { MaterialIcons } from "@expo/vector-icons";
 
 import { useTheme } from "../../context/ThemeContext";
 
-import ProfileIcon from "../../assets/icons/profile.svg";
-import SettingIcon from "../../assets/icons/setting.svg";
 import InfocircleIcon from "../../assets/icons/info-circle.svg";
 import LogoutIcon from "../../assets/icons/logout.svg";
+import ProfileIcon from "../../assets/icons/profile.svg";
+import SettingIcon from "../../assets/icons/setting.svg";
 
 type MenuItemProps = {
   title: string;
@@ -120,21 +120,21 @@ const Profile = () => {
               title="Profile Information"
               Icon={ProfileIcon}
               iconColor={iconColor}
-              onPress={() => router.push("/tabs/profile_info")}
+              onPress={() => router.push("/profile/profile_info")}
             />
 
             <ProfileMenuItem
               title="Settings"
               Icon={SettingIcon}
               iconColor={iconColor}
-              onPress={() => router.push("/tabs/setting")}
+              onPress={() => router.push("/profile/setting")}
             />
 
             <ProfileMenuItem
               title="About App"
               Icon={InfocircleIcon}
               iconColor={iconColor}
-              onPress={() => router.push("/tabs/about")}
+              onPress={() => router.push("/profile/about")}
             />
 
             {/* Logout */}

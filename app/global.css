@@ -32,8 +32,10 @@
 
 /* =========================
    DARK THEME
+   NativeWind only reads dark variables from `.dark:root`
+   (a plain `.dark { }` block is ignored on native)
 ========================= */
-.dark {
+.dark:root {
   /* TEXT */
   --text-100: #ffffff;
   --text-100-light: #fafafa;
