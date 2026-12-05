@@ -1,11 +1,11 @@
-import { Text, View } from 'react-native'
+import { Text, View } from "react-native";
 
 const profile_info = () => {
-    return (
-        <View>
-            <Text>profile_info</Text>
-        </View>
-    )
-}
+  return (
+    <View>
+      <Text>profile_info_updated</Text>
+    </View>
+  );
+};
 
-export default profile_info
+export default profile_info;
