@@ -87,7 +87,7 @@ const Home = () => {
         <View className="flex-row justify-between mx-5  py-2">
           <Text className='font-normal  text-xl text-100'>Today’s Meals</Text>
           
-          <Pressable  className="flex-row items-center mr-2" onPress={() => router.push("./all_meals")} >
+          <Pressable  className="flex-row items-center mr-2" onPress={() => router.push("/tabs/Meal")} >
             <Text className='font-normal text-sm text-100'>View Details</Text>
             <MaterialIcons name="keyboard-arrow-right" size={18} text-300 />
           </Pressable>
@@ -144,7 +144,7 @@ const Home = () => {
             </View>
           </View>
 
-          <Pressable className="ml-auto" onPress={() => router.push("./MarketCost")} >
+          <Pressable className="ml-auto" onPress={() => router.push("/market")} >
             <MaterialIcons name="keyboard-arrow-right" size={32} color='text-300'/>
           </Pressable>
 
@@ -164,7 +164,7 @@ const Home = () => {
             </View>
           </View>
 
-          <Pressable className="ml-auto" onPress={() => router.push("./MonthCost")} >
+          <Pressable className="ml-auto" onPress={() => router.push("/tabs/Standing")} >
             <MaterialIcons name="keyboard-arrow-right" size={32} color='text-300'/>
           </Pressable>
 
@@ -176,7 +176,7 @@ const Home = () => {
         <View className='flex-col items-center mx-5   px-5 py-4 mt-3 rounded-xl border shadow-lg bg-100  border-300-tiny '>
           <View className="flex-row items-center justify-between w-full mb-3">
               <Text className='font-normal text-lg text-200 '>Members Overview</Text>
-              <Pressable  className="flex-row items-center mr-2" onPress={() => router.push("./Member")} >
+              <Pressable  className="flex-row items-center mr-2" onPress={() => router.push("/tabs/Standing")} >
                 <Text className='font-normal text-sm text-300 '>View Details</Text>
                 <MaterialIcons name="keyboard-arrow-right" size={18} color='text-300'/>
               </Pressable>
@@ -210,7 +210,7 @@ const Home = () => {
 
 
         <View className='m-5 p-5 border rounded-xl bg-100 border-300-tiny'>
-          <Pressable  onPress={() => router.push("./monthly_report")} >
+          <Pressable  onPress={() => router.push("/tabs/Standing")} >
             <Text className='text-red-600'>it will remove -- click there</Text>
           </Pressable>
         </View>

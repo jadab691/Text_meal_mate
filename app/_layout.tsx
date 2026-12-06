@@ -12,6 +12,10 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="signup" />
         <Stack.Screen name="tabs" />
+        <Stack.Screen name="meal-record" />
+        <Stack.Screen name="market" />
+        <Stack.Screen name="payment" />
+        <Stack.Screen name="utilities" />
       </Stack>
     </ThemeProvider>
   );

@@ -1,14 +1,13 @@
-import { View, Text, Pressable, TextInput, Button, ScrollView } from 'react-native'
+import { View, Text, Pressable, ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import React, { useState } from 'react'
 import { MaterialIcons, SimpleLineIcons } 
 from "@expo/vector-icons";
-import { router } from 'expo-router'
-import BreakfastIcon from "../../../assets/icons/Breakfast.svg";
-import LunchIcon from "../../../assets/icons/Lunch.svg";
-import DinnerIcon from "../../../assets/icons/Dinner.svg";
-import ExportIcon from "../../../assets/icons/export.svg";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from 'expo-router'
+import BreakfastIcon from "../../assets/icons/Breakfast.svg";
+import LunchIcon from "../../assets/icons/Lunch.svg";
+import DinnerIcon from "../../assets/icons/Dinner.svg";
+import ExportIcon from "../../assets/icons/export.svg";
 import ExportModal from "./export";
 import { useTheme } from "../../context/ThemeContext";
 
@@ -16,9 +15,15 @@ import { useTheme } from "../../context/ThemeContext";
 const MealRecord = () => {
   const [month, setMonth] = useState(new Date());
   const { members } = useLocalSearchParams();
-  const memberList = JSON.parse(members as string);
+  let memberList: any[] = [];
+  try {
+    const parsed = JSON.parse(Array.isArray(members) ? members[0] : (members as string) || "[]");
+    memberList = Array.isArray(parsed) ? parsed : parsed ? [parsed] : [];
+  } catch {
+    memberList = [];
+  }
   const [showExport, setShowExport] = useState(false);
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
   const changeMonth = (value: number) => {
     const newMonth = new Date(month);
@@ -37,7 +42,7 @@ const MealRecord = () => {
         <View className={`h-full bg-base`}>
 
       <View className="mb-5">
-        <Pressable className={`flex-row items-center  px-5 py-10 border-300-tiny bg-100`} onPress={() => router.push("./Meal")} >
+        <Pressable className={`flex-row items-center  px-5 py-10 border-300-tiny bg-100`} onPress={() => router.push("/tabs/Meal")} >
           <MaterialIcons name="keyboard-arrow-left" size={32} color={isDark ? "#D4D4D8" : "#52525B"} />
           <Text className={`ml-3 text-center font-semibold flex-1 text-xl text-100`}> Meals Record </Text>
         </Pressable>

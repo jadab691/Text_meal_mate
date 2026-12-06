@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { View, Text, Pressable, Modal, StyleSheet } from "react-native";
 import { BlurView } from "expo-blur";
-import ExportIcon from "../../../assets/icons/export.svg";
-import ImageIcon from "../../../assets/icons/image.svg";
-import PdfIcon from "../../../assets/icons/pdf.svg";
-import CsvtIcon from "../../../assets/icons/csv.svg";
-import Checkbox from "expo-checkbox";
+import ExportIcon from "../../assets/icons/export.svg";
+import ImageIcon from "../../assets/icons/image.svg";
+import PdfIcon from "../../assets/icons/pdf.svg";
+import CsvtIcon from "../../assets/icons/csv.svg";
+import { Checkbox } from "expo-checkbox";
 import { useTheme } from "../../context/ThemeContext";
 
 
@@ -27,7 +27,7 @@ const ExportModal = ({
     "pdf" | "csv" | "image"
   >("pdf");
 
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
   
 
   return (

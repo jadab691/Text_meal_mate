@@ -77,7 +77,7 @@ const Signup = () => {
           {/* Button section */}
            <View className=" py-5">
               <Pressable className="bg-black rounded-xl py-4 px-4 mt-5" >
-                <Text className="text-center text-lg font-bold text-inverted" onPress={() => router.push("./tabs/Home")}>Sign Up</Text>
+                <Text className="text-center text-lg font-bold text-inverted" onPress={() => router.replace("/tabs/Home")}>Sign Up</Text>
               </Pressable>
            </View>
            <View className="flex-row justify-center items-center">

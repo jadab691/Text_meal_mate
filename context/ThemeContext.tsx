@@ -12,6 +12,7 @@ type ThemeType = "light" | "dark";
 
 type ThemeContextType = {
   theme: ThemeType;
+  isDark: boolean;
   toggleTheme: () => void;
 };
 
@@ -35,7 +36,7 @@ export const ThemeProvider = ({
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, isDark: theme === "dark", toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

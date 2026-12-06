@@ -1,9 +1,9 @@
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import React, { useState, useEffect } from 'react';
-import { MaterialIcons, SimpleLineIcons, Ionicons,  } from '@expo/vector-icons';
+import React, { useMemo, useState } from 'react';
+import { SimpleLineIcons, Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import Add1Icon from '../../../assets/icons/add-1.svg';
+import Add1Icon from '../../assets/icons/add-1.svg';
 import { useTheme } from "../../context/ThemeContext";
 
 const MEMBERS = [
@@ -50,33 +50,22 @@ const normalizeDate = (dateStr: string) => {
 const Standing = () => {
   const [month, setMonth] = useState(new Date());
   const { members } = useLocalSearchParams();
-  const [memberList, setMemberList] = useState<any[]>([]);
   const [expandedDates, setExpandedDates] = useState<{ [key: string]: boolean }>({});
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
-   useEffect(() => {
-     if (members) {
-       try {
-         const parsed = JSON.parse(members as string);
-         if (Array.isArray(parsed) && parsed.length > 0) {
-           setMemberList(parsed);
-         } else if (parsed && typeof parsed === 'object') {
-           setMemberList([parsed]);
-         } else {
-           setMemberList(MEMBERS);
-         }
-       } catch (error) {
-         setMemberList(MEMBERS);
-       }
-     } else {
-       setMemberList(MEMBERS);
-     }
-   }, [members]);
- 
-   const TotalCost = memberList.reduce(
-     (acc, member) => acc + Number(member.cost || 0),
-     0
-   );
+  const memberList = useMemo(() => {
+    const rawMembers = Array.isArray(members) ? members[0] : members;
+    if (!rawMembers) return MEMBERS;
+
+    try {
+      const parsed = JSON.parse(rawMembers as string);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (parsed && typeof parsed === 'object') return [parsed];
+    } catch {
+      // Fall back to the default standing entries for malformed route params.
+    }
+    return MEMBERS;
+  }, [members]);
  
    const changeMonth = (value: number) => {
      const newMonth = new Date(month);
@@ -148,15 +137,15 @@ const Standing = () => {
 
          {/*Upper Button*/}
           <View className="mx-5 flex-row my-5">
-            <Pressable className={`mr-1 flex-1 items-center rounded-xl  p-3  bg-black`} >
+            <Pressable className={`mr-1 flex-1 items-center rounded-xl  p-3  bg-black`} onPress={() => router.push('/market')} >
               <Text className={`text-center text-sm text-inverted`}> Market</Text>
             </Pressable>
          
-            <Pressable className={`mx-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('./payment')}>
+            <Pressable className={`mx-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('/payment')}>
               <Text className={`text-center text-sm text-200`}> Payment</Text>
             </Pressable>
          
-            <Pressable className={`ml-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('./utilities')}>
+            <Pressable className={`ml-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('/utilities')}>
               <Text className={`text-center text-sm text-200`}> Utilities </Text>
             </Pressable>
           </View>
@@ -255,7 +244,7 @@ const Standing = () => {
        </ScrollView>
 
        {/* Add Member Button */}
-        <Pressable className={`absolute bottom-12 right-8 w-16 h-16 rounded-2xl items-center justify-center bg-black`}onPress={() => router.push('./market')} >
+        <Pressable className={`absolute bottom-12 right-8 w-16 h-16 rounded-2xl items-center justify-center bg-black`}onPress={() => router.push('/market')} >
           <Add1Icon width={40} height={40} color={isDark ? "#18181B" : "#FFFFFF"} />
         </Pressable>
 

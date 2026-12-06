@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import Add1Icon from '../../../assets/icons/add-1.svg';
+import Add1Icon from '../../assets/icons/add-1.svg';
 import AddPaymentModal from './AddPaymentModal';
 import { useTheme } from "../../context/ThemeContext";
 
@@ -39,9 +39,9 @@ const PAYMENT = [
 
 const Payment = () => {
   const { payment } = useLocalSearchParams();
-  const [memberList, setMemberList] = useState<any[]>(PAYMENT);
+  const [addedPayments, setAddedPayments] = useState<any[]>([]);
   const [month, setMonth] = useState(new Date(2026, 9, 1));
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
 const changeMonth = (value: number) => {
   setMonth((prev) => {
@@ -57,28 +57,19 @@ const formattedMonth = month.toLocaleDateString('en-US', {
   year: 'numeric',
 }).replace(' ', ', ');
 
-  useEffect(() => {
-    if (!payment) {
-      setMemberList(PAYMENT);
-      return;
-    }
+  const memberList = useMemo<any[]>(() => {
+    const rawPayment = Array.isArray(payment) ? payment[0] : payment;
+    if (!rawPayment) return [...PAYMENT, ...addedPayments];
 
     try {
-      const parsed = JSON.parse(
-        Array.isArray(payment) ? payment[0] : payment
-      );
-
-      if (Array.isArray(parsed)) {
-        setMemberList(parsed);
-      } else if (parsed && typeof parsed === 'object') {
-        setMemberList([parsed]);
-      } else {
-        setMemberList(PAYMENT);
-      }
+      const parsed = JSON.parse(rawPayment as string);
+      if (Array.isArray(parsed)) return [...parsed, ...addedPayments];
+      if (parsed && typeof parsed === 'object') return [parsed, ...addedPayments];
     } catch {
-      setMemberList(PAYMENT);
+      // Fall back to the default payment entries for malformed route params.
     }
-  }, [payment]);
+    return [...PAYMENT, ...addedPayments];
+  }, [payment, addedPayments]);
 
   const [showPayment, setShowPayment] = useState(false);
 
@@ -104,7 +95,7 @@ const handleAddPayment = (
     product,
   };
 
-  setMemberList((prev) => [...prev, newPayment]);
+  setAddedPayments((previous) => [...previous, newPayment]);
 
   setMonth(new Date(date.getFullYear(), date.getMonth(), 1));
   setShowPayment(false);
@@ -117,7 +108,7 @@ const handleAddPayment = (
         <View className={` bg-base`}>      
 
         <View className="mb-5">
-          <Pressable className={`flex-row items-center border-b-2 px-5 py-10  border-300-tiny bg-100`} onPress={() => router.push('./Standing')}  >
+          <Pressable className={`flex-row items-center border-b-2 px-5 py-10  border-300-tiny bg-100`} onPress={() => router.push('/tabs/Standing')}  >
             <MaterialIcons name="keyboard-arrow-left" size={32} color={isDark ? "#D4D4D8" : "#52525B"} />
             <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}> Payment </Text>
           </Pressable>
@@ -125,7 +116,7 @@ const handleAddPayment = (
 
         {/* Upper Buttons */}
         <View className="mx-5 my-5 flex-row">
-          <Pressable className={`mr-1 flex-1 items-center rounded-xl  p-3  bg-200`} onPress={() => router.push('./Standing')} >
+          <Pressable className={`mr-1 flex-1 items-center rounded-xl  p-3  bg-200`} onPress={() => router.push('/market')} >
             <Text className={`text-center text-sm text-200`}> Market </Text>
           </Pressable>
 
@@ -133,7 +124,7 @@ const handleAddPayment = (
             <Text className={`text-center text-sm text-inverted`}> Payment </Text>
           </View>
 
-          <Pressable className={`ml-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('./utilities')}>
+          <Pressable className={`ml-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('/utilities')}>
             <Text className={`text-center text-sm text-200`}> Utilities </Text>
           </Pressable>
         </View>

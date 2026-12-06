@@ -54,7 +54,7 @@ const GuestModal = ({
     setShowDropdown(false);
   };
 
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
 
   return (

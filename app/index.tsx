@@ -95,7 +95,7 @@ const Login = () => {
             <View className=" py-5">
               <Pressable
                 className="bg-black rounded-xl py-4 px-4 mt-5"
-                onPress={() => router.push("./tabs/Home")}
+                onPress={() => router.replace("/tabs/Home")}
               >
                 <Text className="text-center text-lg font-bold text-inverted">
                   Sign In
@@ -106,7 +106,7 @@ const Login = () => {
               Don’t have any account?
               <Text
                 className="text-100 font-bold"
-                onPress={() => router.push("./signup")}
+                onPress={() => router.push("/signup")}
               >
                 {" "}
                 Sign Up{" "}

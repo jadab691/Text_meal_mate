@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, { DateTimePickerEvent, } from '@react-native-community/datetimepicker';
 import { BlurView } from 'expo-blur';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
     KeyboardAvoidingView,
     Modal,
@@ -92,7 +92,7 @@ const AddPaymentModal = ({
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
 
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
   const selectedMember = members.find(
     (member) => String(member.id) === String(selectedMemberId)
@@ -123,11 +123,6 @@ const AddPaymentModal = ({
     setShowDropdown(false);
   };
 
-  useEffect(() => {
-    if (isVisible) {
-      reset();
-    }
-  }, [isVisible]);
 
   const handleCancel = () => {
     reset();

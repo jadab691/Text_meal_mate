@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -12,8 +12,7 @@ import {
 } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import AddIcon from '../../../assets/icons/add.svg';
-import Add1Icon from '../../../assets/icons/add-1.svg';
+import Add1Icon from '../../assets/icons/add-1.svg';
 import AddMarketModal from './AddMarketModal';
 import { useTheme } from "../../context/ThemeContext";
 
@@ -42,14 +41,13 @@ interface MarketItem {
 }
 
 const Market = () => {
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
   const { members } = useLocalSearchParams<{
     members?: string;
   }>();
 
   const [date, setDate] = useState(new Date());
   const [showMarket, setShowMarket] = useState(false);
-  const [memberList, setMemberList] = useState<Member[]>(MEMBERS);
   const [marketItems, setMarketItems] = useState<{
     [date: string]: MarketItem[];
   }>({});
@@ -60,38 +58,29 @@ const Market = () => {
     String(date.getDate()).padStart(2, '0'),
   ].join('-');
 
-  // Get members from route params
-  useEffect(() => {
-    if (!members) {
-      setMemberList(MEMBERS);
-      return;
-    }
+  const memberList = useMemo<Member[]>(() => {
+    if (!members) return MEMBERS;
 
     try {
       const parsed = JSON.parse(members);
-
       if (Array.isArray(parsed)) {
-        setMemberList(
-          parsed.map((member: any, index: number) => ({
-            ...member,
-            id: String(member.id ?? index + 1),
-            name: member.name ?? 'Unknown',
-          }))
-        );
-      } else if (parsed && typeof parsed === 'object') {
-        setMemberList([
-          {
-            ...parsed,
-            id: String(parsed.id ?? '1'),
-            name: parsed.name ?? 'Unknown',
-          },
-        ]);
-      } else {
-        setMemberList(MEMBERS);
+        return parsed.map((member: any, index: number) => ({
+          ...member,
+          id: String(member.id ?? index + 1),
+          name: member.name ?? 'Unknown',
+        }));
+      }
+      if (parsed && typeof parsed === 'object') {
+        return [{
+          ...parsed,
+          id: String(parsed.id ?? '1'),
+          name: parsed.name ?? 'Unknown',
+        }];
       }
     } catch {
-      setMemberList(MEMBERS);
+      // Fall back to the default market entries for malformed route params.
     }
+    return MEMBERS;
   }, [members]);
 
   // Change date
@@ -153,11 +142,6 @@ const Market = () => {
 
   const todayItems = marketItems[dateKey] ?? [];
 
-  const totalCost = todayItems.reduce(
-    (total, item) => total + item.cost,
-    0
-  );
-
   return (
     <SafeAreaView className={`flex-1 bg-100`}>
       <ScrollView className={`flex-1 bg-base`} contentContainerStyle={{ paddingBottom: 100 }}>        
@@ -165,7 +149,7 @@ const Market = () => {
                    
 
         <View className="mb-5">
-          <Pressable className={`flex-row items-center border-b-2  px-5 py-6 border-300-tiny bg-100`} onPress={() => router.push('./Standing')} >
+          <Pressable className={`flex-row items-center border-b-2  px-5 py-6 border-300-tiny bg-100`} onPress={() => router.push('/tabs/Standing')} >
             <MaterialIcons name="keyboard-arrow-left" size={32} color={isDark ? "#D4D4D8" : "#52525B"} />
 
             <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}> Standing </Text>
@@ -179,11 +163,11 @@ const Market = () => {
             <Text className={`text-center text-sm text-inverted`}> Market</Text>
           </Pressable>
                  
-          <Pressable className={`mx-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('./payment')}>
+          <Pressable className={`mx-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('/payment')}>
             <Text className={`text-center text-sm text-200`}> Payment</Text>
           </Pressable>
                  
-          <Pressable className={`ml-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('./utilities')}>
+          <Pressable className={`ml-1 flex-1 items-center rounded-xl p-3 bg-200`} onPress={() => router.push('/utilities')}>
             <Text className={`text-center text-sm text-200`}> Utilities </Text>
           </Pressable>
         </View>
